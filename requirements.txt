@@ -1,0 +1,13 @@
+langgraph
+langchain
+langchain-groq
+langchain-pinecone
+langchain-huggingface
+langchain_core
+sentence-transformers
+neo4j
+pinecone
+python-dotenv
+fastapi
+uvicorn
+jsons
