@@ -106,25 +106,46 @@ class FootballGraph:
     # ── QUERIES ────────────────────────────────────────────
 
     def find_player_clubs(self, player_name):
-        # TODO: find all clubs a player played for
-        pass
+        query = """
+            MATCH (p:Player {name: $player_name})-[:PLAYS_FOR]->(c:Club)
+            RETURN c.name AS club
+        """
+        return self._run(query, player_name=player_name)
 
     def find_club_players(self, club_name):
-        # TODO: find all players at a club
-        pass
+        query= """
+            MATCH (p:Player)-[:PLAYS_FOR]->(c:Club {name: $club_name})
+            RETURN p.name AS player
+        """
+        return self._run(query, club_name=club_name)
+
 
     def find_teammates(self, player_name):
-        # TODO: find players who share the same club
-        pass
+        query = """
+            MATCH (p:Player {name: $player_name})-[:PLAYS_FOR]->(c:Club)<-[:PLAYS_FOR]-(teammate:Player)
+            RETURN teammate.name AS teammate  
+        """
+        return self._run(query, player_name=player_name)
+    
 
     def find_manager_players(self, manager_name):
-        # TODO: find all players who played under a manager
-        pass
+        query = """
+            MATCH (m:Manager {name: $manager_name})-[:MANAGES]->(c:Club)<-[:PLAYS_FOR]-(p:Player)
+            RETURN p.name AS player
+        """
+        return self._run(query, manager_name=manager_name)
 
     def shortest_path(self, player1, player2):
-        # TODO: shortestPath() between two players
-        pass
+        query = """
+            MATCH (p1:Player {name: $player1}), (p2:Player {name: $player2})
+            MATCH path = shortestPath((p1)-[*]-(p2))
+            RETURN [n IN nodes(path) | n.name] AS connection
+        """
+        return self._run(query, player1=player1, player2=player2)
 
     def search_node(self, name):
-        # TODO: search any node (player, club, manager) by name
-        pass
+        query = """
+            MATCH (n {name: $name})
+            RETURN labels(n) AS type, n.description AS description
+        """
+        return self._run(query, name=name)
