@@ -105,7 +105,7 @@ def load_data():
 
 
 
-if __name__ == "__main__":
-    doc = load_data()
-    print(f"✅ Loaded data and stored in Neo4j! Now saving descriptions to Pinecone...")
-    save_to_pinecone(documents=doc)
+# if __name__ == "__main__":
+#     doc = load_data()
+#     print(f"✅ Loaded data and stored in Neo4j! Now saving descriptions to Pinecone...")
+#     save_to_pinecone(documents=doc)
