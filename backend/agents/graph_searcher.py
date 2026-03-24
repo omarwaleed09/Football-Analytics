@@ -17,26 +17,32 @@ def graph_search(state: AgentState) -> AgentState:
   entities = state['entities']
 
   prompt = f"""
-  You are a football analytics assistant with access to a graph database of players, clubs, and managers.
-  For the question: "{query}", determine which graph queries to run based on the entities: {entities}.
-  Use the following graph query functions:
-- find_player_clubs(player_name)
-- find_club_players(club_name)
-- find_teammates(player_name)
-- find_manager_players(manager_name)
-- shortest_path(player1, player2)
-- search_node(name)
-respond with a JSON array of queries to run, in the format:
-{
+You are a football graph database expert.
+Question: "{query}"
+Entities: {entities}
+
+Choose ONE query type based on the question intent:
+- find_teammates       → question asks who plays WITH a player
+- find_player_clubs    → question asks which clubs a player played FOR
+- find_club_players    → question asks which players played FOR a club
+- find_manager_players → question asks which players played UNDER a manager
+- shortest_path        → question asks to CONNECT or find path between two players
+- search_node          → question asks to DESCRIBE or get general info about someone
+
+Respond with a single JSON object, no extra text:
+{{
     "query_type": "find_teammates",
-    "primary_entity": "Mohamed Salah"
-}
-Only respond with the JSON array, no extra text.
+    "primary_entity": "player or club or manager name here"
+}}
 """
   response = llm.invoke(prompt)
   try:
       analysis = json.loads(response.content)
+      if isinstance(analysis, list):
+          analysis = analysis[0]
+
       query_type = analysis.get("query_type", "search_node")
+      #query_type = analysis.get("query_type", "search_node")
       primary_entity = analysis.get("primary_entity", entities[0] if entities else "")
   except json.JSONDecodeError:
       query_type = "search_node"
