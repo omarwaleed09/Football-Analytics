@@ -17,19 +17,25 @@ def generate_answer(state: AgentState) -> AgentState:
     vector_results = state.get('vector_results', '')
 
     prompt = f"""
-You are an expert football journalist and analytics expert.
-Answer this question: "{query}"
-
-Facts from the knowledge graph:
-{graph_results}
-
-Context and descriptions:
-{vector_results}
-
-Write a rich, engaging answer like a football journalist.
-Use the graph facts for accuracy and the context for depth.
-If some information is missing, work with what you have.
-"""
+    You are an expert football journalist.
+    
+    Answer this question: "{query}"
+    
+    Here is a STRICT list of teammates from the knowledge graph (DO NOT IGNORE):
+    {graph_results}
+    
+    Instructions:
+    - You MUST use ONLY the players listed above.
+    - You MUST mention these players explicitly in your answer.
+    - DO NOT add any players that are not in the list.
+    - Organize the answer in a natural, engaging way (e.g., by club or context).
+    - If data is limited, just use what is available.
+    
+    Additional context:
+    {vector_results}
+    
+    Now write the final answer.
+    """
     
     response = llm.invoke(prompt)
     
