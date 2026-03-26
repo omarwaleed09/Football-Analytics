@@ -363,5 +363,4 @@ vite.config.ts.timestamp-*
 .env
 
 *.docx
-demo-video.mp4
 test.py
