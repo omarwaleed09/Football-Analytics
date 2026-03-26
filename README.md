@@ -7,8 +7,7 @@
 ## 🎬 Demo
 
 
-
-https://github.com/omarwaleed09/football-analytics/blob/main/demo-video.mp4
+[Watch Demo](https://github.com/user-attachments/assets/a955d91b-ea3d-4ec1-8cfc-933e28bd54e5)
 
 ---
 
